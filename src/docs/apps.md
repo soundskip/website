@@ -29,7 +29,7 @@ The SDK can [decode supported WAV, MP3, AAC and M4A files](https://github.com/so
 
 [Local acoustic profiles](https://github.com/soundskip/sdk/blob/main/docs/player.md#re-encoded-audio-with-a-local-acoustic-profile) are a separate, explicit option for re-encoded audio. They are not public v1 annotations or a fallback after a failed exact match. Keep their source evidence trusted and local; by default, unknown or changed audio inside the break yields no interval.
 
-For offline review, the self-hosted proxy's [alternate-fill command](https://github.com/soundskip/proxy/blob/main/docs/alternates.md) compares a new local recording with manually approved complete known fills. It makes no network requests and returns review-only suggestions, without editing audio or approving a skip. Unknown fills stay withheld. Keep its manifest and recordings private; this is a command-line tool, not a player integration.
+For offline review, the self-hosted proxy's [alternate-fill command](https://github.com/soundskip/proxy/blob/main/docs/alternates.md) compares a new local recording with manually approved complete known fills. It makes no network requests and returns review-only suggestions, without editing audio or approving a skip. It cannot identify ads you haven’t marked. Keep its manifest and recordings private; this is a command-line tool, not a player integration.
 
 ## Other languages
 
