@@ -1,6 +1,6 @@
 # Soundskip website
 
-This Astro site explains how [Soundskip](https://github.com/soundskip/protocol) finds podcast ad breaks across different downloads. It builds static HTML, including a local search index. You don’t need an annotation server or podcast files.
+This Astro site explains how [Soundskip](https://github.com/soundskip/protocol) finds podcast ad breaks across different downloads. It builds static HTML, with a local [Pagefind](https://pagefind.app/) search index. You don’t need an annotation server or podcast files.
 
 ## Run locally
 
@@ -8,10 +8,13 @@ Use Node.js 24 and npm. From the repository root:
 
 ```sh
 npm ci
+npm run build
 npm run dev
 ```
 
-Open [localhost:4321](http://localhost:4321/). Edit pages in [src/docs](src/docs) and add new pages to [src/navigation.ts](src/navigation.ts). Each second-level heading appears in the page outline and search results.
+Open [localhost:4321](http://localhost:4321/). Edit pages in [src/docs](src/docs) and add new pages to [src/navigation.ts](src/navigation.ts). Each second-level heading appears in the page outline and can link directly from search results.
+
+Development search uses the last build. Run `npm run build` again to index edits. When adding a protocol version, give it a higher `searchWeight` in [src/navigation.ts](src/navigation.ts) than the previous version.
 
 ## Check the production build
 

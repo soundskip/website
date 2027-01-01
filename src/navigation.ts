@@ -2,11 +2,13 @@ export const versions = [
   {
     id: "v1",
     status: "Experimental",
+    searchWeight: 1.5,
     spec: "https://github.com/soundskip/protocol/blob/main/v1/SPEC.md",
   },
   {
     id: "v0",
     status: "Legacy",
+    searchWeight: 0.5,
     spec: "https://github.com/soundskip/protocol/blob/main/SPEC.md",
   },
 ].map((version) => ({
@@ -54,6 +56,11 @@ export function versionOf(id: string) {
   return versions.find((version) =>
     version.pages.some((page) => page.id === id),
   );
+}
+
+export function searchLabel(page: (typeof pages)[number]) {
+  const version = versionOf(page.id);
+  return version ? `${version.id} · ${page.label}` : page.label;
 }
 
 export function url(id: string) {
