@@ -48,8 +48,14 @@ test("the brand kit contains the downloadable files and no guide exports", async
   request,
 }) => {
   await page.goto("/");
-  await page.locator(".tabs").getByText("Brand").click();
+  await expect(page.locator(".tabs a")).toHaveText([
+    "Guide",
+    "Protocol",
+    "Project",
+  ]);
+  await page.locator("#menu").getByText("Brand").click();
   await expect(page).toHaveURL(/\/brand\/$/);
+  await expect(page.locator(".tabs [aria-current]")).toHaveText("Project");
   const archive = await request.get("/soundskip-brand.zip");
   expect(archive.ok()).toBeTruthy();
   const files = unzipSync(await archive.body());
