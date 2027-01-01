@@ -2,7 +2,7 @@
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import Search from '../components/Search.astro';
-import { groups, pages, url, versionOf, versions } from '../navigation';
+import { groups, pages, searchLabel, url, versionOf, versions } from '../navigation';
 import '@fontsource/fraunces/latin-600.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '../styles/site.css';
@@ -86,14 +86,18 @@ const repos = [
     </nav>
     <div class="shell">
       <main id="content" tabindex="-1">
-        <article>
+        <article data-pagefind-body data-pagefind-weight={version?.searchWeight}>
           <div class="eyebrow">
             {current.name}{version && ` ${version.id} · ${version.status}`}
           </div>
-          <h1>{title}</h1>
+          <h1
+            data-label={searchLabel(sequence[index])}
+            data-pagefind-index-attrs="data-label"
+            data-pagefind-meta="title[data-label]"
+          >{title}</h1>
           <p class="intro">{description}</p>
           {version && version !== versions[0] && (
-            <p>For new integrations, use <a href={url(versions[0].pages[0].id)}>Soundskip {versions[0].id}</a>. We plan to retire {version.id}.</p>
+            <p data-pagefind-ignore>For new integrations, use <a href={url(versions[0].pages[0].id)}>Soundskip {versions[0].id}</a>. We plan to retire {version.id}.</p>
           )}
           <slot />
         </article>
