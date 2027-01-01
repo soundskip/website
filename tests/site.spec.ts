@@ -169,6 +169,10 @@ test("Pagefind ranks current docs first and keeps legacy sections searchable", a
       '#results a[href="/protocol/v0/request-segments/#episode-key"]',
     ),
   ).toHaveCount(1);
+  await expect(links.first().locator("mark").first()).toBeVisible();
+  await expect(links.first().locator(".excerpt")).toContainText(
+    "Derive the key",
+  );
   await query.fill("v0 matching");
   await expect(links.first()).toHaveAttribute("href", "/protocol/v0/matching/");
   await query.fill("MP3 matching");
@@ -192,6 +196,62 @@ test("Pagefind ranks current docs first and keeps legacy sections searchable", a
   await expect(page.locator("#results")).toHaveText("No matching pages.");
   await query.clear();
   await expect(links).toHaveCount(pages.length);
+});
+
+test("search debounces input, keeps the old list and clears without closing", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/pagefind/")) requests.push(request.url());
+  });
+  await page.clock.install({ time: new Date("2026-01-01T10:00:00Z") });
+  await page.goto("/");
+  await page.clock.pauseAt(new Date("2026-01-01T10:01:00Z"));
+  await page.keyboard.press("/");
+  const query = page.getByRole("searchbox");
+  const clear = page.getByRole("button", { name: "Clear search" });
+  const results = page.locator("#results");
+  const links = results.locator("a");
+  await expect(clear).toBeHidden();
+  await query.fill("rust");
+  await page.clock.fastForward(150);
+  await query.fill("rust example");
+  await page.clock.fastForward(150);
+  await expect(results).toHaveAttribute("inert", "");
+  await expect(links).toHaveCount(pages.length);
+  expect(requests).toHaveLength(0);
+  await page.clock.resume();
+  await expect(links.first().locator("mark")).toContainText([
+    /Rust/i,
+    /example/i,
+  ]);
+  await query.fill("privacy");
+  await expect(results).toHaveAttribute("inert", "");
+  await expect(links.first()).toHaveAttribute(
+    "href",
+    "/apps/#for-app-developers",
+  );
+  await clear.click();
+  await expect(query).toBeFocused();
+  await expect(query).toHaveValue("");
+  await expect(clear).toBeHidden();
+  await expect(results).not.toHaveAttribute("inert", "");
+  await expect(links).toHaveCount(pages.length);
+});
+
+test("Enter during a pending search follows the new result", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("/");
+  const query = page.getByRole("searchbox");
+  await query.fill("episode key");
+  await expect(page.locator("#results mark").first()).toBeVisible();
+  await query.fill("privacy");
+  await query.press("Enter");
+  await expect(page).toHaveURL(/\/privacy\/$/);
 });
 
 test("mobile navigation and ad length comparison", async ({ page }) => {
