@@ -81,9 +81,8 @@ const repos = [
     </aside>
     <nav class="tabs" aria-label="Sections">
       {groups.map(group => (
-        <a href={url(group.pages[0].id)} aria-current={group === current && id !== 'brand' ? 'true' : undefined}>{group.tab}</a>
+        <a href={url(group.pages[0].id)} aria-current={group === current ? 'true' : undefined}>{group.tab}</a>
       ))}
-      <a href={url('brand')} aria-current={id === 'brand' ? 'page' : undefined}>Brand</a>
     </nav>
     <div class="shell">
       <main id="content" tabindex="-1">
