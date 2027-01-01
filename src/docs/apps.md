@@ -11,7 +11,7 @@ There’s no separate Soundskip app to install, and we haven’t verified suppor
 
 The [Rust SDK](https://github.com/soundskip/sdk) and its language bindings are public source code you can build and try locally. Community contributions remain an [invitation-only synthetic pilot](/privacy/#sharing-a-marker).
 
-The SDK includes a local example that compares exact and acoustic matching on generated audio. With stable Rust and Cargo installed, run this from the SDK checkout:
+The Rust example compares exact and acoustic matching on generated audio. With stable Rust and Cargo installed, run this from the SDK checkout:
 
 ```sh
 cargo run --locked --features player --example player_local
