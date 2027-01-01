@@ -2,14 +2,8 @@ import { expect, test } from "@playwright/test";
 import { pages, url } from "../src/navigation";
 import { unzipSync } from "fflate";
 
-test("all navigation targets and search results lead to static content", async ({
-  page,
-  request,
-}) => {
-  const index = await (await request.get("/search.json")).json();
-  const targets = new Set<string>(
-    index.map((item: { href: string }) => item.href),
-  );
+test("all navigation targets lead to static content", async ({ page }) => {
+  const targets = new Set<string>();
   const anchors = new Set<string>();
   for (const { id } of pages) {
     const path = url(id);
@@ -48,8 +42,14 @@ test("the brand kit contains the downloadable files and no guide exports", async
   request,
 }) => {
   await page.goto("/");
-  await page.locator(".tabs").getByText("Brand").click();
+  await expect(page.locator(".tabs a")).toHaveText([
+    "Guide",
+    "Protocol",
+    "Project",
+  ]);
+  await page.locator("#menu").getByText("Brand").click();
   await expect(page).toHaveURL(/\/brand\/$/);
+  await expect(page.locator(".tabs [aria-current]")).toHaveText("Project");
   const archive = await request.get("/soundskip-brand.zip");
   expect(archive.ok()).toBeTruthy();
   const files = unzipSync(await archive.body());
@@ -139,12 +139,59 @@ test("keyboard search opens the matching section", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Control+k");
   await page.getByRole("searchbox").fill("For app developers");
-  await expect(page.locator("#results a")).toHaveCount(1);
+  await expect(page.locator("#results a").first()).toHaveAttribute(
+    "href",
+    "/apps/#for-app-developers",
+  );
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/apps\/#for-app-developers$/);
   await expect(page.locator("#for-app-developers")).toBeInViewport();
   await page.goBack();
   await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("Pagefind ranks current docs first and keeps legacy sections searchable", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("/");
+  const query = page.getByRole("searchbox");
+  const links = page.locator("#results a");
+  await expect(links).toHaveCount(pages.length);
+  await query.fill("episode key");
+  await expect(links.first()).toHaveAttribute(
+    "href",
+    "/protocol/v1/request-segments/#episode-key",
+  );
+  await expect(links.first()).toContainText("v1 · Request segments");
+  await expect(
+    page.locator(
+      '#results a[href="/protocol/v0/request-segments/#episode-key"]',
+    ),
+  ).toHaveCount(1);
+  await query.fill("v0 matching");
+  await expect(links.first()).toHaveAttribute("href", "/protocol/v0/matching/");
+  await query.fill("MP3 matching");
+  await expect(links.first()).toHaveAttribute("href", "/protocol/v1/matching/");
+  await query.fill("rust example");
+  await expect(links.first()).toHaveAttribute(
+    "href",
+    "/apps/#for-app-developers",
+  );
+  await query.fill("privacy");
+  await expect(links.first()).toHaveAttribute("href", "/privacy/");
+  await query.fill("marker");
+  await expect(
+    links.filter({ hasText: "Looking up a marker" }),
+  ).toHaveAttribute("href", "/privacy/#looking-up-a-marker");
+  await expect(links.filter({ hasText: "Sharing a marker" })).toHaveAttribute(
+    "href",
+    "/privacy/#sharing-a-marker",
+  );
+  await query.fill("zzzzzzzzzzzz");
+  await expect(page.locator("#results")).toHaveText("No matching pages.");
+  await query.clear();
+  await expect(links).toHaveCount(pages.length);
 });
 
 test("mobile navigation and ad length comparison", async ({ page }) => {

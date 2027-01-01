@@ -17,6 +17,7 @@
     "@fontsource/dm-sans": "6.0.2",
     "@fontsource/fraunces": "6.0.3",
     "astro": "7.5.8",
+    "astro-pagefind": "2.0.1",
     "fflate": "0.8.4"
   },
   "devDependencies": {

@@ -302,7 +302,9 @@ p {
   letter-spacing: -0.006em;
   text-wrap: pretty;
 }
-p + p {
+p + p,
+p + pre,
+pre + p {
   margin-top: var(--paragraph);
 }
 em {
@@ -346,16 +348,20 @@ code {
   border-radius: 4px;
 }
 pre {
-  padding: 16px 20px;
-  background: #111d2b;
   border: 1px solid var(--rule);
   border-radius: 10px;
+  overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 24px;
 }
 pre code {
-  padding: 0;
+  display: block;
+  padding: 16px 20px;
+  border-radius: 0;
+}
+pre[data-language="sh"] .line > span {
+  display: inline-block;
+  max-width: 100%;
 }
 footer {
   margin-top: 48px;
@@ -717,9 +723,6 @@ input {
 }
 article h2 + pre {
   margin-top: var(--after-title);
-}
-pre + p {
-  margin-top: var(--paragraph);
 }
 @media (scripting: none) {
   .search,
