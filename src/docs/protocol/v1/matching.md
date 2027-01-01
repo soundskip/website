@@ -25,6 +25,6 @@ Even if the anchors match, an editor could have replaced the ad with an intervie
 
 ## What about re-encoded audio?
 
-The SDK has a separate [local acoustic matcher](https://github.com/soundskip/sdk/blob/main/docs/acoustic.md). Its default policy also checks audio inside the break. That can prevent a bad skip, but it missed every replacement ad in the [synthetic tests](https://github.com/soundskip/sdk/blob/main/experiments/results-rust.md). Those tests don’t measure accuracy on real podcasts.
+The SDK has a separate [local acoustic matcher](https://github.com/soundskip/sdk/blob/main/docs/acoustic.md). Its default policy also checks audio inside the break. In [2,200 synthetic tests](https://github.com/soundskip/sdk/blob/main/experiments/results-rust.md), it returned no wrong candidates or editorial loss, but missed all 200 replacement-ad cases. Easy-case recall was 400/600, below the 95% target. Real-podcast accuracy remains unmeasured; these results do not establish safe automatic skipping.
 
 Acoustic matching uses its own local format. It isn’t part of v1 or a fallback when an exact match fails.
