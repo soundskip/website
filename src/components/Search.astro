@@ -22,9 +22,14 @@
   function search() {
     if (!entries) return;
     const q = query.value.toLowerCase().trim();
-    const matches = entries.filter(entry =>
-      q ? (entry.title + ' ' + entry.text).toLowerCase().includes(q) : !entry.group
-    );
+    const terms = q.split(/\s+/);
+    function matchesTerms(text: string) {
+      return terms.every(term => text.toLowerCase().includes(term));
+    }
+    const matches = q
+      ? entries.filter(entry => matchesTerms([entry.title, entry.group, entry.text].join(' ')))
+          .sort((a, b) => Number(matchesTerms(b.title)) - Number(matchesTerms(a.title)))
+      : entries.filter(entry => !entry.group);
     results.replaceChildren();
     for (const entry of matches) {
       const link = document.createElement('a');

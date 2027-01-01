@@ -1,3 +1,26 @@
+export const versions = [
+  {
+    id: "v1",
+    status: "Experimental",
+    spec: "https://github.com/soundskip/protocol/blob/main/v1/SPEC.md",
+  },
+  {
+    id: "v0",
+    status: "Legacy",
+    spec: "https://github.com/soundskip/protocol/blob/main/SPEC.md",
+  },
+].map((version) => ({
+  ...version,
+  pages: [
+    { id: `protocol/${version.id}/overview`, label: "Overview" },
+    {
+      id: `protocol/${version.id}/request-segments`,
+      label: "Request segments",
+    },
+    { id: `protocol/${version.id}/matching`, label: "Matching rules" },
+  ],
+}));
+
 export const groups = [
   {
     name: "Get started",
@@ -11,12 +34,8 @@ export const groups = [
   {
     name: "Protocol",
     tab: "Protocol",
-    pages: [
-      { id: "protocol/v0/overview", label: "Overview" },
-      { id: "protocol/v0/request-segments", label: "Request segments" },
-      { id: "protocol/v0/matching", label: "Matching rules" },
-      { id: "protocol/v1/overview", label: "Experimental v1" },
-    ],
+    versions,
+    pages: versions.flatMap((version) => version.pages),
   },
   {
     name: "Project",
@@ -30,6 +49,12 @@ export const groups = [
 ];
 
 export const pages = groups.flatMap((group) => group.pages);
+export function versionOf(id: string) {
+  return versions.find((version) =>
+    version.pages.some((page) => page.id === id),
+  );
+}
+
 export function url(id: string) {
   return id === "introduction" ? "/" : `/${id}/`;
 }

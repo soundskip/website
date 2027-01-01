@@ -1,6 +1,6 @@
 ---
 title: Protocol overview
-description: Version 0 is an experimental format for sharing sponsor markers.
+description: Version 0 uses caller-supplied episode keys and exact PCM audio matches.
 ---
 
 A player looks up a set of markers by episode key. It checks the response, then compares the markers with local audio. The player decides whether to offer a skip.
@@ -15,6 +15,6 @@ Each segment describes a sponsor break in a reference recording. It carries the 
 
 ## Local playback
 
-The player uses the [matching rules](/protocol/v0/matching/) to locate breaks in its own recording. The reference times never tell the player where to seek.
+The player uses the [v0 matching rules](/protocol/v0/matching/) to locate breaks in its own recording. The reference times never tell the player where to seek.
 
 Version 0 requires unchanged audio at both anchors. Even a small change in volume can prevent a match. See the [Soundskip v0 specification](https://github.com/soundskip/protocol/blob/main/SPEC.md) for the full contract.
