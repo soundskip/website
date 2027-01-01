@@ -27,7 +27,11 @@ test("all navigation targets and search results lead to static content", async (
       .locator("a")
       .evaluateAll((nodes) =>
         nodes
-          .filter((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement && node.origin === location.origin)
+          .filter(
+            (node): node is HTMLAnchorElement =>
+              node instanceof HTMLAnchorElement &&
+              node.origin === location.origin,
+          )
           .map((node) => node.pathname + node.hash),
       );
     for (const href of links) targets.add(href);
@@ -36,6 +40,34 @@ test("all navigation targets and search results lead to static content", async (
     );
   }
   expect([...targets].filter((target) => !anchors.has(target))).toEqual([]);
+});
+
+test("new readers follow v1 and older bookmarks still lead to v0", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const v1 = page.locator("details").filter({ hasText: "Experimental" });
+  const v0 = page.locator("details").filter({ hasText: "Legacy" });
+  await expect(v1.getByText("Overview")).toBeVisible();
+  await expect(v0.getByText("Overview")).not.toBeVisible();
+  await page.keyboard.press("/");
+  await page.getByRole("searchbox").fill("v1 matching");
+  await expect(page.locator("#results a").first()).toHaveAttribute("href", "/protocol/v1/matching/");
+  await page.keyboard.press("Escape");
+  await page.locator(".tabs").getByText("Protocol").click();
+  await expect(page).toHaveURL(/\/protocol\/v1\/overview\/$/);
+  await page.locator("footer .forward").click();
+  await expect(page.locator("pre")).toContainText("GET /v1/episodes/");
+  await page.locator("footer .forward").click();
+  await expect(page.locator("footer .forward")).toHaveAttribute(
+    "href",
+    "/privacy/",
+  );
+  await page.goto("/protocol/v0/request-segments/");
+  await expect(v0.getByText("Request segments")).toBeVisible();
+  await expect(page.locator("pre")).toContainText("GET /v0/episodes/");
+  await page.locator("article").getByText("Soundskip v1").click();
+  await expect(page).toHaveURL(/\/protocol\/v1\/overview\/$/);
 });
 
 test("keyboard search opens the matching section", async ({ page }) => {

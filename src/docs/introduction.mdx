@@ -1,0 +1,30 @@
+---
+title: Why Soundskip?
+description: You shouldn’t have to rewind after skipping a podcast ad.
+---
+
+import SameEpisode from '../components/SameEpisode.astro';
+
+You tap Skip, hear the tail end of an ad, and tap again. Now the host is halfway through an answer. You rewind.
+
+If one listener has already found where the show resumes, why should everyone else have to hunt for it? Soundskip is an open protocol for sharing ad markers between podcast apps.
+
+## Same episode, different ads
+
+You and a friend download the same episode. Ten minutes in, your friend gets a minute of ads. You get half a minute.
+
+<SameEpisode />
+
+That’s why [sharing a timestamp](/compare/) can go wrong. A Soundskip marker gives each app a way to find where the show resumes in its own copy.
+
+## Why share across apps?
+
+With a common format, you can use your friend’s markers without switching players. A developer building a new app can support the same markers without asking listeners to mark every episode again.
+
+## You choose when to skip
+
+Maybe you want to hear a sponsor read by your favorite host. Maybe you’d rather get back to the interview. A player can offer a skip and leave the choice to you. [Your audio stays on your device](/privacy/).
+
+## Can I use it today?
+
+Soundskip is experimental. We haven’t verified support in any listening apps yet. If you’re building a player, you can [try the local example](/apps/#for-app-developers) today.

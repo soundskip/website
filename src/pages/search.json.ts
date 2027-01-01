@@ -1,5 +1,5 @@
 import { getCollection, render } from "astro:content";
-import { pages, url } from "../navigation";
+import { pages, url, versionOf } from "../navigation";
 
 export async function GET() {
   const docs = await getCollection("docs");
@@ -7,10 +7,15 @@ export async function GET() {
     pages.map(async ({ id, label }) => {
       const doc = docs.find((doc) => doc.id === id)!;
       const { headings } = await render(doc);
-      const [intro, ...sections] = (doc.body ?? "").split(/^## .+$/m);
+      const version = versionOf(id);
+      const title = version ? `${version.id} · ${label}` : label;
+      const [intro, ...sections] = (doc.body ?? "")
+        .replace(/^import .*;$/gm, "")
+        .replace(/^<[A-Z].*\/>$/gm, "")
+        .split(/^## .+$/m);
       return [
         {
-          title: label,
+          title,
           group: "",
           href: url(id),
           text: [doc.data.title, doc.data.description, intro].join(" "),
@@ -19,7 +24,7 @@ export async function GET() {
           .filter((h) => h.depth === 2)
           .map((heading, i) => ({
             title: heading.text,
-            group: label,
+            group: title,
             href: url(id) + "#" + heading.slug,
             text: sections[i],
           })),

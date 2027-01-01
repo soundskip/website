@@ -7,16 +7,16 @@ import Anchors from '../components/Anchors.astro';
 
 ## Mark the break
 
-A listener marks where an ad starts and ends. Their app takes a short section of the show just before the ad and another just after it. It calculates a fingerprint for each section. These are the two *anchors*.
+Imagine marking where an ad starts and ends in your player. The player calculates a fingerprint for a short stretch of the show just before the ad and another just after it. These are the two *anchors*.
 
 <Anchors />
 
 ## Share the marker
 
-A marker contains the fingerprints and timing information. A server stores it under an episode ID. Other players can request the marker without downloading anyone else’s audio.
+A marker contains the fingerprints and timing information. A server can share it under an episode ID so other players can look it up without downloading anyone else’s audio. For now, contributions are [invitation-only](/privacy/#sharing-a-marker) and limited to synthetic examples.
 
 ## Find the break in your copy
 
 Your app looks for the same anchors in your download. The gap between them is a possible ad break. Even an exact match can include part of the show, so a match alone isn’t permission to skip.
 
-Re-encoding the show can change the fingerprints. If a match is missing or ambiguous, there’s no fallback to someone else’s timestamp. See the [matching rules](/protocol/v0/matching/) for details.
+Re-encoding the show can change the fingerprints. If a match is missing or ambiguous, there’s no fallback to someone else’s timestamp. See the [v1 matching rules](/protocol/v1/matching/) for details.

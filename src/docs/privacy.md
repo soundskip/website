@@ -5,11 +5,15 @@ description: Your audio stays on your device. What a server sees depends on whet
 
 ## Looking up a marker
 
-Your player asks a server for markers using an episode ID. The server sees that ID and may be able to tell which episode you’re listening to. Like other web services, it can also see connection details such as your IP address.
+In v1, your player creates an episode ID from public podcast and episode identifiers. The server sees the ID and connection details such as your IP address. Someone with the same public feed can calculate the same ID, so a lookup can reveal which episode you’re listening to.
+
+A lookup doesn’t require a copy of the recording or a hash of the whole file. Players must never use private feed URLs to generate IDs.
 
 ## Checking a match
 
 The server returns markers. Your player checks them against your audio locally. Soundskip doesn’t require the player to report which markers matched or what you skipped.
+
+The Rust SDK can also [cache fingerprints locally](https://github.com/soundskip/sdk/blob/main/docs/cache.md) for its separate acoustic matcher. That cache is off by default.
 
 ## Sharing a marker
 

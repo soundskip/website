@@ -1,0 +1,95 @@
+---
+const rows = [
+  { label: 'Your friend', duration: 60, end: 75 },
+  { label: 'You', duration: 30, end: 50 },
+];
+---
+<figure class="episode">
+  <div class="timeline" aria-hidden="true">
+    <div class="times"><span>10:00</span><span>10:30</span><span>11:00</span></div>
+    {rows.map(({ label, duration, end }) => (
+      <div class="copy">
+        <span>{label}</span>
+        <div class="recording" style={`--end: ${end}%`}>
+          <div class="ad">{duration}s ad</div>
+          <div class="show"></div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption>If you both skip to 11:00, your friend hears the show resume. You miss 30 seconds of it.</figcaption>
+</figure>
+
+<style>
+  .episode {
+    margin-block: 24px;
+    padding: 20px 0;
+    border-block: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .timeline {
+    --label: 104px;
+    position: relative;
+    display: grid;
+    row-gap: 16px;
+    padding-bottom: 4px;
+    color: var(--copy);
+  }
+  .times {
+    margin-left: var(--label);
+    display: flex;
+    justify-content: space-evenly;
+    font-variant-numeric: tabular-nums;
+    color: var(--mist);
+  }
+  .times span {
+    width: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .times span:last-child { color: var(--paper); }
+  .timeline::after {
+    content: '';
+    position: absolute;
+    left: calc(75% + var(--label) / 4);
+    top: 27px;
+    bottom: 0;
+    border-left: 1px dashed var(--paper);
+  }
+  .copy {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--label) 1fr;
+  }
+  .recording {
+    display: grid;
+    grid-template-columns: 25% calc(var(--end) - 25%) 1fr;
+    align-items: center;
+    height: 32px;
+  }
+  .recording::before, .show {
+    content: '';
+    height: 8px;
+    border-radius: 4px 0 0 4px;
+    background: var(--mist);
+  }
+  .show { border-radius: 0 4px 4px 0; }
+  .ad {
+    background: #29272a;
+    color: var(--sand);
+    padding-block: 6px;
+    text-align: center;
+    border-inline: 1px solid var(--sand);
+  }
+  figcaption {
+    margin-top: 16px;
+    color: var(--mist);
+    text-wrap: pretty;
+  }
+  @media (max-width: 520px) {
+    .episode { font-size: 13px; }
+    .timeline { --label: 80px; }
+    .ad { font-size: 12px; }
+  }
+</style>

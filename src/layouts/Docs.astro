@@ -2,7 +2,7 @@
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import Search from '../components/Search.astro';
-import { groups, pages, url } from '../navigation';
+import { groups, pages, url, versionOf, versions } from '../navigation';
 import '@fontsource/fraunces/latin-600.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '../styles/site.css';
@@ -16,9 +16,13 @@ interface Props {
 
 const { id, title, description, headings } = Astro.props;
 const current = groups.find(group => group.pages.some(page => page.id === id))!;
-const index = pages.findIndex(page => page.id === id);
-const previous = pages[index - 1];
-const next = pages[index + 1] ?? pages[0];
+const version = versionOf(id);
+const sequence = version && version !== versions[0]
+  ? version.pages
+  : pages.filter(page => !versionOf(page.id) || versionOf(page.id) === versions[0]);
+const index = sequence.findIndex(page => page.id === id);
+const previous = sequence[index - 1];
+const next = sequence[index + 1] ?? pages[0];
 const repos = [
   ['GitHub', 'https://github.com/soundskip'],
   ['Rust SDK', 'https://github.com/soundskip/sdk'],
@@ -33,7 +37,7 @@ const repos = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
-    <title>{title} | Soundskip</title>
+    <title>{title} | Soundskip{version ? ' ' + version.id : ''}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -51,16 +55,15 @@ const repos = [
           <div class="group">
             <h2>{group.name}</h2>
             <div>
-              {group.name === 'Protocol' && (
-                  <details open>
-                    <summary>v0 <small>Draft</small><Icon name="down" /></summary>
-                    {group.pages.filter(page => page.id.startsWith('protocol/v0/')).map(page => (
-                      <a href={url(page.id)} aria-current={id === page.id ? 'page' : undefined}>{page.label}</a>
-                    ))}
-                    <a href="https://github.com/soundskip/protocol/blob/main/SPEC.md">Full specification <Icon name="external" /></a>
-                  </details>
-              )}
-              {group.pages.filter(page => !page.id.startsWith('protocol/v0/')).map(page => (
+              {group.versions ? group.versions.map(item => (
+                <details open={item === (version ?? versions[0])}>
+                  <summary>{item.id} <small>{item.status}</small><Icon name="down" /></summary>
+                  {item.pages.map(page => (
+                    <a href={url(page.id)} aria-current={id === page.id ? 'page' : undefined}>{page.label}</a>
+                  ))}
+                  <a href={item.spec}>Full specification <Icon name="external" /></a>
+                </details>
+              )) : group.pages.map(page => (
                 <a href={url(page.id)} aria-current={id === page.id ? 'page' : undefined}>{page.label}</a>
               ))}
             </div>
@@ -79,9 +82,14 @@ const repos = [
     <div class="shell">
       <main id="content" tabindex="-1">
         <article>
-          <div class="eyebrow">{current.name}</div>
+          <div class="eyebrow">
+            {current.name}{version && ` ${version.id} · ${version.status}`}
+          </div>
           <h1>{title}</h1>
           <p class="intro">{description}</p>
+          {version && version !== versions[0] && (
+            <p>For new integrations, use <a href={url(versions[0].pages[0].id)}>Soundskip {versions[0].id}</a>. We plan to retire {version.id}.</p>
+          )}
           <slot />
         </article>
         <footer>
