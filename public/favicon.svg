@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Soundskip">
+<title>Soundskip</title>
+<rect x="0" y="0" width="16" height="16" rx="3.6" fill="#080F18"/>
+<path d="M2 10.5 H3 Q3.6 10.5 3.9 9 C5 3 10.3 3 11.4 10.1 M9.4 9.1 L11.6 10.8 L14 8.1" fill="none" stroke="#8EA9C1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="6.8" cy="10.55" r="1.23" fill="#D2BB99"/>
+</svg>

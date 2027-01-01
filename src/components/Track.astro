@@ -1,0 +1,25 @@
+---
+interface Props {
+  end: number;
+}
+
+const { end } = Astro.props;
+let path = '';
+for (const [start, stop, seed] of [[2, 155, 1], [end + 13, 504, 21]]) {
+  for (let x = start, i = seed; x < stop; x += 6, i++) {
+    const t = Math.sin(i * 127.1 + 11) * 43758.54;
+    const h = 3 + (t - Math.floor(t)) * (12 + 6 * Math.cos(i * .68) + 3 * Math.sin(i * .32));
+    path += `M${x} ${(-h).toFixed(1)}V${h.toFixed(1)}`;
+  }
+}
+---
+<svg viewBox="0 -34 506 68" aria-hidden="true">
+  <path d={path} fill="none" stroke="var(--mist)" stroke-width="3.4" stroke-linecap="round" />
+  <g fill="var(--sand)">
+    <rect x="164" y="-21" width={end - 164} height="42" fill-opacity=".11" />
+    <path d={`M164 -21v42M${end} -21v42`} stroke="var(--sand)" stroke-width="1.7" />
+    <circle cx="164" cy="-21" r="3.3" />
+    <circle cx={end} cy="-21" r="3.3" />
+    <text x={(164 + end) / 2} y="5.8" text-anchor="middle" font-size="17">Ad</text>
+  </g>
+</svg>

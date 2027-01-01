@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+import { pages, url } from "../src/navigation";
+
+test("all navigation targets and search results lead to static content", async ({
+  page,
+  request,
+}) => {
+  const index = await (await request.get("/search.json")).json();
+  const targets = new Set<string>(
+    index.map((item: { href: string }) => item.href),
+  );
+  const anchors = new Set<string>();
+  for (const { id } of pages) {
+    const path = url(id);
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.locator("#menu [aria-current]")).toHaveAttribute(
+      "href",
+      path,
+    );
+    await expect(page.locator("h1")).toHaveCount(1);
+    anchors.add(path);
+    const ids = await page
+      .locator("[id]")
+      .evaluateAll((nodes) => nodes.map((node) => node.id));
+    for (const id of ids) anchors.add(path + "#" + id);
+    const links = await page
+      .locator("a")
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement && node.origin === location.origin)
+          .map((node) => node.pathname + node.hash),
+      );
+    for (const href of links) targets.add(href);
+    await expect(page.locator(".toc a")).toHaveCount(
+      await page.locator("article h2").count(),
+    );
+  }
+  expect([...targets].filter((target) => !anchors.has(target))).toEqual([]);
+});
+
+test("keyboard search opens the matching section", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  await page.getByRole("searchbox").fill("For app developers");
+  await expect(page.locator("#results a")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/apps\/#for-app-developers$/);
+  await expect(page.locator("#for-app-developers")).toBeInViewport();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("mobile navigation and ad length comparison", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator("#menu").getByText("Compare approaches").click();
+  await page.getByRole("button", { name: "Longer" }).click();
+  await expect(page.locator("figcaption span:visible")).toHaveText(
+    /still playing/,
+  );
+  await page.getByRole("button", { name: "Shorter" }).click();
+  await expect(page.locator("figcaption span:visible")).toHaveText(
+    /already resumed/,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+});
+
+test("guide navigation and diagrams work without JavaScript", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/");
+  await page.locator("#menu").getByText("How it works").click();
+  await expect(page.locator("figure svg")).toBeVisible();
+  await page.locator(".toc").getByText("Find the break in your copy").click();
+  await expect(page).toHaveURL(/#find-the-break-in-your-copy$/);
+  await expect(
+    page.getByRole("heading", { name: "Find the break in your copy" }),
+  ).toBeVisible();
+  await page.close();
+});

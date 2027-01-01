@@ -1,0 +1,145 @@
+---
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+import { groups, pages, url } from '../navigation';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '../styles/site.css';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  headings: { slug: string; text: string }[];
+}
+
+const { id, title, description, headings } = Astro.props;
+const current = groups.find(group => group.pages.some(page => page.id === id))!;
+const index = pages.findIndex(page => page.id === id);
+const previous = pages[index - 1];
+const next = pages[index + 1] ?? pages[0];
+const repos = [
+  ['GitHub', 'https://github.com/soundskip'],
+  ['Rust SDK', 'https://github.com/soundskip/sdk'],
+  ['Server', 'https://github.com/soundskip/server'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <title>{title} | Soundskip</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <Brand />
+      <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">
+        <Icon name="menu" /><Icon name="close" />
+      </button>
+    </header>
+    <aside id="sidebar">
+      <div class="aside-head"><Brand /></div>
+      <nav id="menu" aria-label="Main">
+        {groups.map(group => (
+          <div class="group">
+            <h2>{group.name}</h2>
+            <div>
+              {group.name === 'Protocol' && (
+                  <details open>
+                    <summary>v0 <small>Draft</small><Icon name="down" /></summary>
+                    {group.pages.filter(page => page.id.startsWith('protocol/v0/')).map(page => (
+                      <a href={url(page.id)} aria-current={id === page.id ? 'page' : undefined}>{page.label}</a>
+                    ))}
+                    <a href="https://github.com/soundskip/protocol/blob/main/SPEC.md">Full specification <Icon name="external" /></a>
+                  </details>
+              )}
+              {group.pages.filter(page => !page.id.startsWith('protocol/v0/')).map(page => (
+                <a href={url(page.id)} aria-current={id === page.id ? 'page' : undefined}>{page.label}</a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+      <div class="git">
+        {repos.map(([name, href]) => <a href={href}>{name}<Icon name="external" /></a>)}
+      </div>
+    </aside>
+    <nav class="tabs" aria-label="Sections">
+      {groups.map(group => (
+        <a href={url(group.pages[0].id)} aria-current={group === current ? 'true' : undefined}>{group.tab}</a>
+      ))}
+    </nav>
+    <div class="shell">
+      <main id="content" tabindex="-1">
+        <article>
+          <div class="eyebrow">{current.name}</div>
+          <h1>{title}</h1>
+          <p class="intro">{description}</p>
+          <slot />
+        </article>
+        <footer>
+          {previous && (
+            <a class="previous" href={url(previous.id)}>
+              <span><Icon name="next" /></span>{previous.label}
+            </a>
+          )}
+          <a class="forward" href={url(next.id)}>{next.label}<Icon name="next" /></a>
+        </footer>
+      </main>
+      <nav class="toc" aria-label="On this page">
+        <h2><Icon name="contents" />On this page</h2>
+        <div>
+          {headings.map(({slug, text}) => <a href={'#' + slug}>{text}</a>)}
+        </div>
+      </nav>
+    </div>
+    <Search />
+  </body>
+</html>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const main = document.querySelector('main')!;
+  function setMenu(open: boolean) {
+    document.body.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    main.inert = open;
+    if (open) menu.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }
+  toggle.onclick = () => setMenu(!main.inert);
+  matchMedia('(max-width: 1023px)').addEventListener('change', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && main.inert && !document.querySelector('dialog[open]')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => setMenu(false));
+  document.querySelector('.skip')!.addEventListener('click', () => setMenu(false));
+  document.querySelector('dialog')!.addEventListener('close', () => setMenu(false));
+
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
+  function update() {
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const selected = links.findIndex(link => link.hash === location.hash);
+    const visible = sections.findLastIndex(section => section.getBoundingClientRect().top < 150);
+    const current = bottom && selected >= 0 ? selected :
+      bottom && window.scrollY > 0 ? links.length - 1 : Math.max(visible, 0);
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('hashchange', update);
+  update();
+</script>

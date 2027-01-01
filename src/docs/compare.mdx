@@ -1,0 +1,22 @@
+---
+title: When the ad changes
+description: A shared timestamp works when everyone hears the same edit. But a podcast can serve a different ad with each download.
+---
+
+import Comparison from '../components/Comparison.astro';
+
+<Comparison />
+
+## Skipping by a fixed amount
+
+The skip button works without anyone marking the episode first. You choose how far to jump, then rewind if you went too far.
+
+## Sharing timestamps
+
+A start and end time are simple to share. They’re a good fit for identical copies. A longer ad can move the end of the break, and an earlier edit can move both ends.
+
+## Matching the show
+
+Soundskip checks for the audio on either side of the break. Those sounds can move in time, so the same marker can work across different ad lengths.
+
+Someone still needs to mark the break, and the audio at both edges must match exactly. Soundskip doesn’t detect ads on its own.

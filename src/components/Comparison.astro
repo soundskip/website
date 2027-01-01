@@ -1,0 +1,36 @@
+---
+import Track from './Track.astro';
+---
+<figure class="comparison">
+  <div class="tools">
+    <span>Ad length in your copy</span>
+    <div role="group" aria-label="Ad length in your copy">
+      <button aria-pressed="true">Shorter</button>
+      <button aria-pressed="false">Longer</button>
+    </div>
+  </div>
+  <div class="row"><span>Friend’s copy</span><div class="track"><Track end={287} /></div></div>
+  <div class="row">
+    <span>Your copy</span>
+    <div class="track" data-choice><Track end={225.5} /></div>
+    <div class="track" data-choice hidden><Track end={360} /></div>
+  </div>
+  <figcaption aria-live="polite">
+    <span data-choice>At the original end time, the show has already resumed.</span>
+    <span data-choice hidden>At the original end time, your ad is still playing.</span>
+  </figcaption>
+</figure>
+
+<script>
+  const buttons = document.querySelectorAll('.comparison button');
+  buttons.forEach((button, selected) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === selected)));
+      for (const row of document.querySelectorAll('.comparison .row, .comparison figcaption')) {
+        row.querySelectorAll<HTMLElement>('[data-choice]').forEach((choice, i) => {
+          choice.hidden = i !== selected;
+        });
+      }
+    });
+  });
+</script>
