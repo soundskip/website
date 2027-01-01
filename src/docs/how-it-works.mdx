@@ -1,0 +1,22 @@
+---
+title: How Soundskip works
+description: A marker identifies the show on either side of an ad.
+---
+
+import Anchors from '../components/Anchors.astro';
+
+## Mark the break
+
+A listener marks where an ad starts and ends. Their app takes a short section of the show just before the ad and another just after it. It calculates a fingerprint for each section. These are the two *anchors*.
+
+<Anchors />
+
+## Share the marker
+
+A marker contains the fingerprints and timing information. A server stores it under an episode ID. Other players can request the marker without downloading anyone else’s audio.
+
+## Find the break in your copy
+
+Your app looks for the same anchors in your download. The gap between them is a possible ad break. Even an exact match can include part of the show, so a match alone isn’t permission to skip.
+
+Re-encoding the show can change the fingerprints. If a match is missing or ambiguous, there’s no fallback to someone else’s timestamp. See the [matching rules](/protocol/v0/matching/) for details.

@@ -1,0 +1,23 @@
+---
+const bars = Array.from({ length: 98 }, (_, i) => {
+  const height = 3 + Math.abs(Math.sin(36.53 * i + 1)) *
+    (14 + 8 * Math.cos(i * .7) + 7 * Math.sin(i * .35));
+  const anchor = (i >= 30 && i < 38) || (i >= 60 && i < 68);
+  const color = anchor ? 'var(--sand)' : i >= 38 && i < 60 ? 'var(--slate)' : 'var(--mist)';
+  return { height, color, x: 10 + i * 6 };
+});
+---
+<figure class="anchors">
+  <svg viewBox="0 0 602 136" aria-hidden="true">
+    <g transform="translate(0 53)" stroke-linecap="round" stroke-width="3.4">
+      {bars.map(({ height, color, x }) => <line x1={x} x2={x} y1={-height} y2={height} stroke={color} />)}
+    </g>
+    <path d="M186 91v6h49v-6M366 91v6h49v-6" stroke="var(--sand)" fill="none" stroke-width="1.6" />
+    <g font-size="16" fill="var(--sand)" text-anchor="middle">
+      <text x="211" y="121">Before</text>
+      <text x="390" y="121">After</text>
+      <text x="301" y="22" fill="var(--copy)">Ad break</text>
+    </g>
+  </svg>
+  <figcaption>The two highlighted clips identify the edges of the break.</figcaption>
+</figure>

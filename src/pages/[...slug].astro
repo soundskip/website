@@ -1,0 +1,29 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Docs.astro';
+import { pages } from '../navigation';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  const ids = new Set(docs.map(doc => doc.id));
+  if (ids.size !== pages.length || pages.some(page => !ids.has(page.id))) {
+    throw new Error('Check that src/navigation.ts lists each document exactly once.');
+  }
+
+  return docs.map(doc => ({
+    params: { slug: doc.id === 'introduction' ? undefined : doc.id },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: CollectionEntry<'docs'>;
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+---
+
+<Layout id={doc.id} {...doc.data} headings={headings.filter(h => h.depth === 2)}>
+  <Content />
+</Layout>
