@@ -37,6 +37,11 @@ const repos = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={title + ' | Soundskip'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/brand-assets/art/social.png', Astro.site)} />
+    <meta property="og:image:alt" content="Soundskip" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title} | Soundskip{version ? ' ' + version.id : ''}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
@@ -76,8 +81,9 @@ const repos = [
     </aside>
     <nav class="tabs" aria-label="Sections">
       {groups.map(group => (
-        <a href={url(group.pages[0].id)} aria-current={group === current ? 'true' : undefined}>{group.tab}</a>
+        <a href={url(group.pages[0].id)} aria-current={group === current && id !== 'brand' ? 'true' : undefined}>{group.tab}</a>
       ))}
+      <a href={url('brand')} aria-current={id === 'brand' ? 'page' : undefined}>Brand</a>
     </nav>
     <div class="shell">
       <main id="content" tabindex="-1">

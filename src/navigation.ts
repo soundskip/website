@@ -44,6 +44,7 @@ export const groups = [
       { id: "privacy", label: "Privacy" },
       { id: "apps", label: "Supported apps" },
       { id: "mission", label: "Our mission" },
+      { id: "brand", label: "Brand" },
     ],
   },
 ];

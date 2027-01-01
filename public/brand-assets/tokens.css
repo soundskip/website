@@ -1,0 +1,12 @@
+:root {
+  --soundskip-ink: #080F18;
+  --soundskip-deep: #1D3043;
+  --soundskip-slate: #344C64;
+  --soundskip-mist: #8EA9C1;
+  --soundskip-sand: #D2BB99;
+  --soundskip-paper: #F0EAE0;
+  --soundskip-heading: "Fraunces", Georgia, serif;
+  --soundskip-heading-weight: 600;
+  --soundskip-body: "DM Sans", system-ui, sans-serif;
+  --soundskip-body-weight: 500;
+}

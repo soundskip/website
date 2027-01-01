@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { pages, url } from "../src/navigation";
+import { unzipSync } from "fflate";
 
 test("all navigation targets and search results lead to static content", async ({
   page,
@@ -24,7 +25,7 @@ test("all navigation targets and search results lead to static content", async (
       .evaluateAll((nodes) => nodes.map((node) => node.id));
     for (const id of ids) anchors.add(path + "#" + id);
     const links = await page
-      .locator("a")
+      .locator("a:not([download])")
       .evaluateAll((nodes) =>
         nodes
           .filter(
@@ -42,6 +43,67 @@ test("all navigation targets and search results lead to static content", async (
   expect([...targets].filter((target) => !anchors.has(target))).toEqual([]);
 });
 
+test("the brand kit contains the downloadable files and no guide exports", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await page.locator(".tabs").getByText("Brand").click();
+  await expect(page).toHaveURL(/\/brand\/$/);
+  const archive = await request.get("/soundskip-brand.zip");
+  expect(archive.ok()).toBeTruthy();
+  const files = unzipSync(await archive.body());
+  expect(Object.keys(files)).toContain("soundskip-brand/BRAND.md");
+  expect(Object.keys(files)).toContain("soundskip-brand/art/social.png");
+  expect(
+    Object.keys(files)
+      .filter((path) => path.includes("/art/github/"))
+      .sort(),
+  ).toEqual([
+    "soundskip-brand/art/github/protocol.png",
+    "soundskip-brand/art/github/sdk.png",
+    "soundskip-brand/art/github/server.png",
+  ]);
+  expect(
+    Object.keys(files).some((path) =>
+      /brand-guide|logo-spacing|wave-samples/.test(path),
+    ),
+  ).toBe(false);
+
+  const downloads = await page
+    .locator("a[download]")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")!));
+  expect(downloads).toContain("/soundskip-brand.zip");
+  expect(downloads).toContain("/brand-assets/art/social.png");
+  expect(downloads).toContain("/brand-assets/art/works-with-soundskip.svg");
+  for (const path of downloads.filter((path) =>
+    path.startsWith("/brand-assets/"),
+  )) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBeTruthy();
+    const item = files[path.replace("/brand-assets/", "soundskip-brand/")];
+    expect(Buffer.from(item).equals(await response.body()), path).toBeTruthy();
+  }
+});
+
+test("brand colors copy their hex values on mobile", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/brand/");
+  await expect(page.locator("[data-hex]")).toHaveCount(6);
+  await page.getByRole("button", { name: /Copy sand/ }).click();
+  await expect(page.getByRole("status")).toHaveText("Copied #D2BB99");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "#D2BB99",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});
+
 test("new readers follow v1 and older bookmarks still lead to v0", async ({
   page,
 }) => {
@@ -52,7 +114,10 @@ test("new readers follow v1 and older bookmarks still lead to v0", async ({
   await expect(v0.getByText("Overview")).not.toBeVisible();
   await page.keyboard.press("/");
   await page.getByRole("searchbox").fill("v1 matching");
-  await expect(page.locator("#results a").first()).toHaveAttribute("href", "/protocol/v1/matching/");
+  await expect(page.locator("#results a").first()).toHaveAttribute(
+    "href",
+    "/protocol/v1/matching/",
+  );
   await page.keyboard.press("Escape");
   await page.locator(".tabs").getByText("Protocol").click();
   await expect(page).toHaveURL(/\/protocol\/v1\/overview\/$/);
