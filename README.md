@@ -22,6 +22,8 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
+To check the Cloudflare build without publishing, run `npx wrangler deploy --dry-run`. [Wrangler](wrangler.jsonc) runs `npm run build` and serves only `dist/`. Leave the separate build command blank in Workers Builds to avoid building twice.
+
 Run `npm run preview` to inspect the build. Serve `dist/` at the root of a static host.
 
 The protocol pages summarize the [Soundskip contributors’ specifications](https://github.com/soundskip/protocol) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The specifications define the matching rules. The site bundles [DM Sans](public/fonts/DM-Sans-OFL.txt) and [Fraunces](public/fonts/Fraunces-OFL.txt) under the SIL Open Font License.
