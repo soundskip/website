@@ -31,7 +31,7 @@ The SDK can [decode supported WAV, MP3, AAC and M4A files](https://github.com/so
 
 Experimental bindings are available in the SDK checkout, with runnable consumer examples:
 
-- [Swift and Kotlin](https://github.com/soundskip/sdk/tree/main/bindings/mobile) match local files, including an explicit local acoustic option. The caller fetches annotations. iOS and Android packaging still need platform validation.
+- [Swift and Kotlin](https://github.com/soundskip/sdk/tree/main/bindings/mobile) match local files, including an explicit local acoustic option. The caller fetches annotations. [Automated checks](https://github.com/soundskip/sdk/actions/runs/53161217045) built an iOS framework and an Android arm64 library. Test the integration in your app on a device.
 - [TypeScript and JavaScript via WebAssembly](https://github.com/soundskip/sdk/tree/main/bindings/web) support exact PCM and MP3 matching and opt-in local acoustic PCM matching. The host supplies decoded and resampled PCM where needed.
 - [C](https://github.com/soundskip/sdk/tree/main/bindings/native) and [Dart](https://github.com/soundskip/sdk/tree/main/bindings/dart) support exact PCM and MP3 buffer matching, without networking or file decoding.
 

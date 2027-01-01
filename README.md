@@ -15,7 +15,7 @@ Open [localhost:4321](http://localhost:4321/). Edit pages in [src/docs](src/docs
 
 ## Keep product content current
 
-When SDK, server or protocol changes merge, check [app availability](src/docs/apps.md), [privacy](src/docs/privacy.md) and the [v1 guides](src/docs/protocol/v1) against their upstream guides on main. Link to runnable integration instructions, distinguish public source code from invitation-only pilots, and report matching limits alongside coverage. Describe merged capabilities only; an open pull request is not availability. Follow [the brand voice](https://github.com/soundskip/brand/blob/main/BRAND.md#voice), and keep editorial corrections separate from layout or navigation changes.
+When SDK, server, proxy or protocol changes merge, check [app availability](src/docs/apps.md), [privacy](src/docs/privacy.md) and the [v1 guides](src/docs/protocol/v1) against their upstream guides on main. Link to runnable integration instructions, distinguish public source code from invitation-only pilots, and report matching limits alongside coverage. Describe merged capabilities only; an open pull request is not availability. Follow [the brand voice](https://github.com/soundskip/brand/blob/main/BRAND.md#voice), and keep editorial corrections separate from layout or navigation changes.
 
 ## Check the production build
 
