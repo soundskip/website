@@ -1,88 +1,174 @@
+---
+import Icon from './Icon.astro';
+---
+
 <dialog aria-label="Search Soundskip">
   <div class="field">
-    <input type="search" placeholder="Search Soundskip" aria-label="Search Soundskip" autofocus />
+    <Icon name="search" />
+    <input type="text" role="searchbox" inputmode="search" aria-controls="results" placeholder="Search Soundskip" aria-label="Search Soundskip" autofocus />
+    <button id="clear" aria-label="Clear search">Clear</button>
     <button id="close" aria-label="Close search">Esc</button>
   </div>
-  <div id="results" aria-live="polite"></div>
+  <div class="result-pane"><div id="results"></div></div>
+  <span role="status" class="visually-hidden"></span>
 </dialog>
 
 <script>
   import { pages, searchLabel, url } from '../navigation';
 
+  interface Passage {
+    url: string;
+    title: string;
+    excerpt: string;
+  }
+
   interface SearchResult {
     data(): Promise<{
       url: string;
-      meta: { title: string };
-      sub_results: { url: string; title: string }[];
+      meta: { title: string; heading: string; category: string };
+      excerpt: string;
+      sub_results: Passage[];
     }>;
   }
 
   const dialog = document.querySelector('dialog')!;
   const query = dialog.querySelector('input')!;
-  const results = dialog.querySelector('#results')!;
+  const results = dialog.querySelector<HTMLElement>('#results')!;
+  const pane = dialog.querySelector('.result-pane')!;
+  const status = dialog.querySelector('[role="status"]')!;
+  let timer: number;
   let revision = 0;
+  let openFirst = false;
 
-  function linkTo(href: string, title: string, group?: string) {
+  function bodyExcerpt(text: string, heading: string) {
+    if (text.startsWith('…')) return text;
+    const plain = text.replace(/<\/?mark>/g, '');
+    if (!plain.startsWith(heading)) return text;
+
+    // Pagefind includes the page label and heading before the first sentence.
+    const wordCount = heading.split(' ').length;
+    const body = text.split(' ').slice(wordCount).join(' ');
+    return body.includes('<mark>') ? body : text;
+  }
+
+  function snippet(text: string) {
+    const line = document.createElement('span');
+    line.className = 'excerpt';
+    for (const [index, part] of text.split(/<mark>(.*?)<\/mark>/g).entries()) {
+      if (index % 2 === 0) {
+        line.append(part);
+      } else {
+        const match = document.createElement('mark');
+        match.textContent = part;
+        line.append(match);
+      }
+    }
+    return line;
+  }
+
+  function linkTo(href: string, title: string, group?: string, text?: string) {
     const link = document.createElement('a');
     link.href = href;
-    link.textContent = title;
+    const heading = document.createElement('span');
+    heading.className = 'result-heading';
+    heading.textContent = title;
     if (group) {
       const label = document.createElement('small');
       label.textContent = group;
-      link.append(label);
+      heading.append(label);
     }
+    link.append(heading);
+    if (text) link.append(snippet(text));
     return link;
   }
 
-  async function search() {
-    const request = ++revision;
-    const term = query.value.trim();
-    if (!term) {
-      results.replaceChildren(...pages.map(page => linkTo(url(page.id), searchLabel(page))));
-      return;
+  function show(content: HTMLAnchorElement[] | string) {
+    results.inert = false;
+    pane.removeAttribute('aria-busy');
+    if (typeof content === 'string') {
+      const message = document.createElement('p');
+      message.textContent = content;
+      results.replaceChildren(message);
+      status.textContent = content;
+    } else {
+      results.replaceChildren(...content);
+      status.textContent = content.length === 1 ? '1 result' : `${content.length} results`;
     }
+    pane.scrollTop = 0;
+    if (openFirst && document.activeElement === query) results.querySelector('a')?.click();
+  }
 
-    results.textContent = 'Searching…';
+  async function search(term: string, request: number) {
     try {
       const modulePath = '/pagefind/pagefind.js';
       const pagefind = await import(/* @vite-ignore */ modulePath);
+      await pagefind.options({ excerptLength: 24, excerptEllipsis: '…' });
+      if (request !== revision) return;
       const { results: hits }: { results: SearchResult[] } = await pagefind.search(term);
       if (request !== revision) return;
-
       const matches = await Promise.all(hits.map(hit => hit.data()));
       if (request !== revision) return;
+
       const phrase = term.toLowerCase();
-      const links = matches.flatMap(({ url, meta, sub_results }) => {
+      const links = matches.flatMap(({ url, meta, excerpt, sub_results }) => {
         const headings = sub_results.filter(section => section.title.toLowerCase().includes(phrase));
         const sections = headings.length ? headings : sub_results.slice(0, 1);
-        if (!sections.length) return [linkTo(url, meta.title)];
-        return sections.map(section =>
-          linkTo(section.url, section.title, section.url === url ? undefined : meta.title)
-        );
+        if (!sections.length) return [linkTo(url, meta.title, undefined, excerpt)];
+        return sections.map(section => {
+          const isPage = section.url === url;
+          const heading = isPage ? `${meta.category}. ${meta.title}. ${meta.heading}` : section.title;
+          const text = bodyExcerpt(section.excerpt, heading);
+          return linkTo(section.url, section.title, isPage ? undefined : meta.title, text);
+        });
       });
-      results.replaceChildren(...links);
-      if (!links.length) results.textContent = 'No matching pages.';
+      show(links.length ? links : 'No matching pages.');
     } catch {
-      if (request === revision) results.textContent = 'Couldn’t load search. Close and try again.';
+      if (request === revision) show('Couldn’t load search. Close and try again.');
     }
   }
 
-  function openSearch() {
+  function cancelSearch() {
+    clearTimeout(timer);
+    revision++;
+    openFirst = false;
+  }
+
+  function update() {
+    cancelSearch();
+    const term = query.value.trim();
+    if (!term) {
+      show(pages.map(page => linkTo(url(page.id), searchLabel(page))));
+      return;
+    }
+    results.inert = true;
+    pane.setAttribute('aria-busy', 'true');
+    status.textContent = 'Searching…';
+    timer = window.setTimeout(search, 200, term, revision);
+  }
+
+  function resetSearch() {
     query.value = '';
-    dialog.showModal();
     query.focus();
-    search();
+    update();
+  }
+
+  function openSearch() {
+    dialog.showModal();
+    resetSearch();
   }
 
   for (const button of document.querySelectorAll('.search')) {
     button.addEventListener('click', openSearch);
     if (/Mac|iPhone|iPad/.test(navigator.userAgent)) button.querySelector('kbd')!.textContent = '⌘ K';
   }
-  query.addEventListener('input', search);
+  dialog.querySelector('#clear')!.addEventListener('click', resetSearch);
+  query.addEventListener('input', update);
+  dialog.addEventListener('close', cancelSearch);
   dialog.addEventListener('click', event => {
-    if (event.target === dialog || (event.target as Element).closest('a, button')) dialog.close();
+    if (event.target === dialog || (event.target as Element).closest('a, #close')) dialog.close();
   });
   document.addEventListener('keydown', event => {
+    if (event.isComposing) return;
     if (!dialog.open) {
       if ((event.key === '/' && !event.altKey && !event.metaKey && !event.ctrlKey) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
         event.preventDefault();
@@ -93,6 +179,10 @@
     if (event.key === 'Escape') {
       event.preventDefault();
       dialog.close();
+      return;
+    }
+    if (results.inert) {
+      if (event.key === 'Enter' && event.target === query) openFirst = true;
       return;
     }
     const links = Array.from(results.querySelectorAll('a'));
