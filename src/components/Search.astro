@@ -21,14 +21,12 @@
 
   function search() {
     if (!entries) return;
-    const q = query.value.toLowerCase().trim();
-    const terms = q.split(/\s+/);
-    function matchesTerms(text: string) {
-      return terms.every(term => text.toLowerCase().includes(term));
-    }
+    const normalize = (text: string) => text.toLowerCase().replace(/[·\s]+/g, ' ').trim();
+    const q = normalize(query.value);
+    const titleHit = (entry: Entry) => Number(normalize(entry.title).includes(q));
     const matches = q
-      ? entries.filter(entry => matchesTerms([entry.title, entry.group, entry.text].join(' ')))
-          .sort((a, b) => Number(matchesTerms(b.title)) - Number(matchesTerms(a.title)))
+      ? entries.filter(entry => normalize([entry.group, entry.title, entry.text].join(' ')).includes(q))
+          .sort((a, b) => titleHit(b) - titleHit(a))
       : entries.filter(entry => !entry.group);
     results.replaceChildren();
     for (const entry of matches) {
@@ -75,6 +73,11 @@
         event.preventDefault();
         openSearch();
       }
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
       return;
     }
     const links = Array.from(results.querySelectorAll('a'));
