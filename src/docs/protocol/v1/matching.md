@@ -25,6 +25,10 @@ Even if the anchors match, an editor could have replaced the ad with an intervie
 
 ## What about re-encoded audio?
 
-The SDK has a separate [local acoustic matcher](https://github.com/soundskip/sdk/blob/main/docs/acoustic.md). Its default policy also checks audio inside the break. In [2,200 synthetic tests](https://github.com/soundskip/sdk/blob/main/experiments/results-rust.md), it returned no wrong candidates or editorial loss, but missed all 200 replacement-ad cases. Easy-case recall was 400/600, below the 95% target. Real-podcast accuracy remains unmeasured; these results do not establish safe automatic skipping.
+The SDK's [local acoustic matcher](https://github.com/soundskip/sdk/blob/main/docs/acoustic.md) checks known audio inside the break by default. It uses a local format, separate from v1, and never runs as a fallback after an exact match fails.
 
-Acoustic matching uses its own local format. It isn’t part of v1 or a fallback when an exact match fails.
+The Rust library also offers experimental [rate/drift alignment](https://github.com/soundskip/sdk/blob/main/docs/alignment.md) and [known-fill variants](https://github.com/soundskip/sdk/blob/main/docs/variants.md) APIs. These are separate from the player API and language bindings. Variants compare complete known alternatives and cannot classify a new ad from its surroundings. Alignment requires known inside material, not just matching outside context. Keep reference data local, including alignment's audio-derived features and filtered waveform; no audio goes to the community service.
+
+In [2,200 synthetic tests](https://github.com/soundskip/sdk/blob/main/experiments/results-rust.md), the default acoustic matcher returned no wrong candidates or editorial loss, but missed all 200 replacement-ad cases. Easy-case recall was 400/600, below the 95% target.
+
+Approximate matches can miss editorial changes and never authorize skipping. [Synthetic evaluations](https://github.com/soundskip/sdk/blob/main/experiments/results-p45.md) report coverage alongside editorial loss; they do not establish real-podcast accuracy or broad replacement recall.
