@@ -24,4 +24,10 @@ npm test
 
 Run `npm run preview` to inspect the build. Serve `dist/` at the root of a static host.
 
+## Update the brand kit
+
+The site ships a snapshot of [soundskip/brand at d512fee](https://github.com/soundskip/brand/tree/d512fee16b7e8fdda8430b48a3e525360adb52b8). To update it, replace `public/brand-assets/` with the `art/`, `icons/`, `logos/`, `tokens.css`, `BRAND.md` and `README.md` from one reviewed commit. Update the commit here and in the [brand page links](src/docs/brand.mdx). Keep `public/soundskip.svg` and `public/favicon.svg` in sync for existing links. The build creates the download ZIP locally.
+
+## Credits
+
 The protocol pages summarize the [Soundskip contributors’ specifications](https://github.com/soundskip/protocol) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The specifications define the matching rules. The site bundles [DM Sans](public/fonts/DM-Sans-OFL.txt) and [Fraunces](public/fonts/Fraunces-OFL.txt) under the SIL Open Font License.

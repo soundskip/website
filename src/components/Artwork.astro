@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+
+const variants = (base: string) => [
+  ['Color', `${base}.svg`],
+  ['Ink', `${base}-ink.svg`],
+  ['Paper', `${base}-paper.svg`],
+];
+
+const assets = {
+  logos: [
+    { name: 'Soundskip logo', files: variants('logos/soundskip') },
+    { name: 'Mark', files: variants('logos/mark') },
+  ],
+  icons: [
+    { name: 'Avatar', files: [['SVG', 'icons/avatar.svg'], ['512 px', 'icons/avatar.png']] },
+    { name: 'Favicon', files: [['SVG', 'icons/favicon.svg'], ['16 px', 'icons/favicon-16.png'], ['32 px', 'icons/favicon-32.png']] },
+  ],
+  waves: [
+    { name: 'Wave 01', files: [['01', 'art/waves-01.svg']] },
+    { name: 'Wave 02', files: [['02', 'art/waves-02.svg']] },
+    { name: 'Wave 03', files: [['03', 'art/waves.svg']] },
+  ],
+  badge: [
+    { name: 'Works with Soundskip', files: [['SVG', 'art/works-with-soundskip.svg'], ['PNG', 'art/works-with-soundskip.png']] },
+  ],
+};
+
+interface Props {
+  set: keyof typeof assets;
+}
+const { set } = Astro.props;
+---
+<div class:list={['artwork', set]}>
+  {assets[set].map(({ name, files }) => (
+    <figure>
+      <div class="preview"><img src={'/brand-assets/' + files[0][1]} alt={name} /></div>
+      <figcaption>
+        {(set === 'logos' || set === 'icons') && <span>{name}</span>}
+        {files.map(([label, path]) => (
+          <a href={'/brand-assets/' + path} download aria-label={`Download ${name}: ${label} (${path.split('.').pop()})`}>
+            <Icon name="download" />{label}
+          </a>
+        ))}
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .artwork {
+    margin-block: 24px;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 16px;
+  }
+  .logos { grid-template-columns: 1.6fr 1fr; }
+  .preview {
+    background: var(--deep);
+    display: grid;
+    place-items: center;
+    height: 128px;
+    border-radius: 10px;
+  }
+  img { display: block; width: min(76%, 268px); }
+  .logos figure:last-child img { width: 84px; }
+  .icons img { width: 80px; }
+  .icons figure:last-child img { width: 32px; }
+  .waves .preview { height: auto; overflow: hidden; }
+  .waves img { width: 100%; }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 12px;
+    padding-top: 8px;
+  }
+  figcaption span {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  a {
+    font-size: 14px;
+    min-height: 32px;
+    color: var(--copy);
+    gap: 4px;
+  }
+  a:hover { color: var(--sand); }
+  a :global(svg) { width: 14px; color: var(--mist); }
+  @media (max-width: 620px) {
+    .logos, .icons { grid-template-columns: 1fr; grid-auto-flow: row; }
+    .preview { height: 112px; }
+    .waves { gap: 8px; }
+  }
+</style>

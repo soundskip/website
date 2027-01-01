@@ -1,0 +1,72 @@
+---
+import { readFileSync } from 'node:fs';
+import Icon from './Icon.astro';
+
+const tokens = readFileSync('public/brand-assets/tokens.css', 'utf8');
+const colors = Array.from(tokens.matchAll(/--soundskip-(\w+): (#[\da-f]{6});/gi));
+---
+<div class="palette">
+  {colors.map(([, name, hex]) => (
+    <button type="button" data-hex={hex} aria-label={`Copy ${name} ${hex}`}>
+      <span class="sample" style={`background: ${hex}`}></span>
+      <span class="value">
+        <span>{name}</span><span>{hex}</span>
+      </span>
+      <Icon name="copy" />
+    </button>
+  ))}
+</div>
+<div class="feedback" role="status"></div>
+
+<script>
+  const feedback = document.querySelector<HTMLElement>('.feedback')!;
+  for (const swatch of document.querySelectorAll<HTMLButtonElement>('[data-hex]')) {
+    swatch.addEventListener('click', async () => {
+      const hex = swatch.dataset.hex!;
+      try {
+        await navigator.clipboard.writeText(hex);
+        feedback.textContent = `Copied ${hex}`;
+      } catch {
+        feedback.textContent = `Copy this value: ${hex}`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+    margin-top: 24px;
+  }
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    text-align: left;
+    line-height: 20px;
+    font-size: 14px;
+  }
+  .sample {
+    grid-column: 1 / -1;
+    height: 64px;
+    border-radius: 8px;
+    border: 1px solid #ffffff24;
+  }
+  .value { display: grid; }
+  .value span:first-child { text-transform: capitalize; }
+  .value span:last-child, button :global(svg) { color: var(--mist); }
+  button:hover :global(svg) { color: var(--sand); }
+  .feedback {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--sand);
+    user-select: text;
+    height: 0;
+    position: relative;
+    top: 8px;
+  }
+  @media (max-width: 480px) {
+    .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
