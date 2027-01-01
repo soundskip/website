@@ -12,7 +12,8 @@ Use the full logo on dark backgrounds and the Ink version on light backgrounds. 
 | --- | --- |
 | Logo | [Full color](logos/soundskip.svg) · [Ink](logos/soundskip-ink.svg) · [Paper](logos/soundskip-paper.svg) |
 | Mark | [Full color](logos/mark.svg) · [Ink](logos/mark-ink.svg) · [Paper](logos/mark-paper.svg) |
-| Avatar | [SVG](icons/avatar.svg) · [512 px PNG](icons/avatar.png) |
+| Square avatar (GitHub) | [SVG](icons/avatar-square.svg) · [512 px PNG](icons/avatar-square.png) |
+| Rounded avatar | [SVG](icons/avatar.svg) · [512 px PNG](icons/avatar.png) |
 | Favicon | [SVG](icons/favicon.svg) · [16 px PNG](icons/favicon-16.png) · [32 px PNG](icons/favicon-32.png) |
 | Banner | [SVG](art/banner.svg) · [PNG](art/banner.png) |
 

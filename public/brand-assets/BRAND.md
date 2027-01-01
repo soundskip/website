@@ -85,7 +85,7 @@ In interfaces, start with 8 px between related items and 16 or 24 px around a gr
 
 ### GitHub
 
-For a README, copy [the banner](art/banner.svg) into the repository that displays it. Its opaque Ink background works in both GitHub themes. Use the [square avatar](icons/avatar.png) for a profile image.
+For a README, copy [the banner](art/banner.svg) into the repository that displays it. Its opaque Ink background works in both GitHub themes. Upload the [square avatar](icons/avatar-square.png) for your profile. GitHub rounds the corners for you.
 
 For a repository preview, upload a **1280 × 640 PNG** in the repository's **Settings > General > Social preview** section. Committing the file alone does not set the preview. Use [03](art/social.png) for a left-aligned logo above the waves, [02](art/social-02.png) for a centered logo, or [01](art/social-01.png) for a vertical wave along the right edge.
 
