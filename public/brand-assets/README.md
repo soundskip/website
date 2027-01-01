@@ -41,4 +41,6 @@ Download the [SVG](art/works-with-soundskip.svg) or [2× PNG](art/works-with-sou
 
 Upload the matching 1280 × 640 PNG under **Settings → General → Social preview**.
 
-[Protocol](art/github/protocol.png) · [SDK](art/github/sdk.png) · [Server](art/github/server.png) · [Website](art/github/website.png) · [Brand](art/github/brand.png) · [Organization profile](art/github/profile.png)
+Use the [default Soundskip preview](art/social.png) for `website`, `brand`, and the organization profile (`.github`).
+
+These repositories have their own labeled previews: [Protocol](art/github/protocol.png) · [SDK](art/github/sdk.png) · [Server](art/github/server.png).

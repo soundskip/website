@@ -54,9 +54,16 @@ test("the brand kit contains the downloadable files and no guide exports", async
   expect(archive.ok()).toBeTruthy();
   const files = unzipSync(await archive.body());
   expect(Object.keys(files)).toContain("soundskip-brand/BRAND.md");
-  expect(Object.keys(files)).toContain(
-    "soundskip-brand/art/github/website.png",
-  );
+  expect(Object.keys(files)).toContain("soundskip-brand/art/social.png");
+  expect(
+    Object.keys(files)
+      .filter((path) => path.includes("/art/github/"))
+      .sort(),
+  ).toEqual([
+    "soundskip-brand/art/github/protocol.png",
+    "soundskip-brand/art/github/sdk.png",
+    "soundskip-brand/art/github/server.png",
+  ]);
   expect(
     Object.keys(files).some((path) =>
       /brand-guide|logo-spacing|wave-samples/.test(path),
@@ -67,6 +74,7 @@ test("the brand kit contains the downloadable files and no guide exports", async
     .locator("a[download]")
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")!));
   expect(downloads).toContain("/soundskip-brand.zip");
+  expect(downloads).toContain("/brand-assets/art/social.png");
   expect(downloads).toContain("/brand-assets/art/works-with-soundskip.svg");
   for (const path of downloads.filter((path) =>
     path.startsWith("/brand-assets/"),
