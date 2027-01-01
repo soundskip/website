@@ -5,7 +5,9 @@ description: Soundskip is available for developers to try. We haven’t verified
 
 ## For listeners
 
-There’s no separate Soundskip app to install, and we haven’t verified support in any listening apps yet. A podcast player needs to add support before it can offer skips. Soundskip doesn’t run a public marker service.
+There’s no separate Soundskip listening app to install, and we haven’t verified native support in any listening apps yet. A podcast player needs to add support before it can offer skips. Soundskip doesn’t run a public marker service.
+
+A headless, self-hosted [RSS proxy prototype](https://github.com/soundskip/proxy/blob/main/README.md) is available as source code to build and manage from the command line. Follow its [deployment instructions](https://github.com/soundskip/proxy/blob/main/docs/deploy.md) before connecting another device. It serves original audio by default. Removing intervals requires an authorized local administrator to preview the exact audio and explicitly approve the cuts. [Supported formats and approval clocks](https://github.com/soundskip/proxy/blob/main/docs/audio.md) are limited; MP3 editing requires separate opt-in and is lossy. Keep your original subscription until you’ve checked playback. Podcast-app compatibility is unverified.
 
 ## For app developers
 
