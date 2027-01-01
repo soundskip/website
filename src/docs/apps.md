@@ -5,11 +5,13 @@ description: Soundskip is available for developers to try. We haven’t verified
 
 ## For listeners
 
-There’s no separate Soundskip app to install. A podcast player needs to add support before it can offer skips. Soundskip doesn’t run a public marker service.
+There’s no separate Soundskip app to install, and we haven’t verified support in any listening apps yet. A podcast player needs to add support before it can offer skips. Soundskip doesn’t run a public marker service.
 
 ## For app developers
 
-The [Rust SDK](https://github.com/soundskip/sdk) includes a local example that compares exact and acoustic matching on generated audio. With stable Rust and Cargo installed, run this from the SDK checkout:
+The [Rust SDK](https://github.com/soundskip/sdk) and its language bindings are public source code you can build and try locally. Community contributions remain an [invitation-only synthetic pilot](/privacy/#sharing-a-marker).
+
+The Rust example compares exact and acoustic matching on generated audio. With stable Rust and Cargo installed, run this from the SDK checkout:
 
 ```sh
 cargo run --locked --features player --example player_local
@@ -21,8 +23,16 @@ Both matchers should locate the break from 4 to 8 seconds. The example runs offl
 
 The [player API](https://github.com/soundskip/sdk/blob/main/docs/player.md) can request [v1 annotations](/protocol/v1/overview/) and check them against a local file. Supply your own network transport or enable the optional `http` feature for native HTTPS.
 
-The SDK can [decode supported WAV, MP3, AAC and M4A files](https://github.com/soundskip/sdk/blob/main/docs/media.md). Decoding support doesn’t guarantee a match. Honor the result’s time base: raw MP3 frame times and decoded sample times can differ. Your app controls playback.
+The SDK can [decode supported WAV, MP3, AAC and M4A files](https://github.com/soundskip/sdk/blob/main/docs/media.md). Decoding support doesn’t guarantee a match. Honor the result’s time base: raw MP3 frame times and decoded sample times can differ. Verify the whole recording is complete before accepting a result. Your app keeps its original feed and audio and controls playback; a candidate interval never authorizes an automatic skip.
+
+[Local acoustic profiles](https://github.com/soundskip/sdk/blob/main/docs/player.md#re-encoded-audio-with-a-local-acoustic-profile) are a separate, explicit option for re-encoded audio. They are not public v1 annotations or a fallback after a failed exact match. Keep their source evidence trusted and local; by default, unknown or changed audio inside the break yields no interval.
 
 ## Other languages
 
-Work on [Swift, Kotlin, WebAssembly, C and Dart bindings](https://github.com/soundskip/sdk/pull/10) is underway. These are developer tools, not podcast apps. Each host app supplies its own annotations and decides what to do with a match.
+Experimental bindings are available in the SDK checkout, with runnable consumer examples:
+
+- [Swift and Kotlin](https://github.com/soundskip/sdk/tree/main/bindings/mobile) match local files, including an explicit local acoustic option. The caller fetches annotations. [Automated checks](https://github.com/soundskip/sdk/actions/runs/53161217045) built an iOS framework and an Android arm64 library. Test the integration in your app on a device.
+- [TypeScript and JavaScript via WebAssembly](https://github.com/soundskip/sdk/tree/main/bindings/web) support exact PCM and MP3 matching and opt-in local acoustic PCM matching. The host supplies decoded and resampled PCM where needed.
+- [C](https://github.com/soundskip/sdk/tree/main/bindings/native) and [Dart](https://github.com/soundskip/sdk/tree/main/bindings/dart) support exact PCM and MP3 buffer matching, without networking or file decoding.
+
+These are developer tools, not podcast apps. Each host app supplies annotations and local audio, checks the result’s clock, and decides what to offer the listener.
