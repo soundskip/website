@@ -4,9 +4,7 @@ export default defineConfig({
   testDir: "./tests",
   use: {
     baseURL: "http://127.0.0.1:4321",
-    launchOptions: {
-      executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH ?? process.env.CHROMIUM_PATH,
-    },
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
   webServer: {
     command: "npm run preview -- --host 127.0.0.1 --port 4321 --ignore-lock",

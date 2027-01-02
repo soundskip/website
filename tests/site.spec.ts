@@ -301,9 +301,6 @@ test("Shelf guide preserves readable layouts and shared audio time scales", asyn
     expect(shapes[0].duration).toBeCloseTo(shapes[1].duration * 2);
     expect(shapes[0].before).toEqual(shapes[1].before);
     expect(shapes[0].after).toEqual(shapes[1].after.slice(0, shapes[0].after.length));
-    if (width === 390 && process.env.SOUNDSKIP_SCREENSHOT_PATH) {
-      await page.screenshot({ path: process.env.SOUNDSKIP_SCREENSHOT_PATH });
-    }
     if (width === 320 || width === 1440) {
       for (const { id } of pages) {
         await page.goto(url(id));
