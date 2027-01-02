@@ -14,7 +14,7 @@ Use “Soundskip helps podcast players skip ads” when a reader needs a short i
 
 ## Logo
 
-Use the [full-color logo](logos/soundskip.svg) on Ink for the first appearance of the name. The SVG contains the lettering as outlines. Don't type out the name to recreate it.
+Use the [full-color logo](logos/soundskip.svg) on Ink for the first appearance of the name. The lowercase wordmark uses DM Sans Bold with custom spacing. The SVG includes the outlines, so use the file rather than typing the name.
 
 | Placement | Artwork | Minimum display width |
 | --- | --- | ---: |
@@ -31,16 +31,16 @@ For an image that identifies the project, use `alt="Soundskip"`. If adjacent tex
 
 ## Color
 
-Start with Ink and Paper. Use Mist for the arrow and active controls. Reserve Sand for the dot or a small detail that deserves attention.
+For banners, badges and other artwork, start with Ink and Paper. For the editor and website, use the [interface palette](#app-and-website). Use Mist for the arrow and active controls. Reserve Sand for the dot or a small detail that deserves attention.
 
 | Color | Hex | CSS variable | Role |
 | --- | --- | --- | --- |
-| Ink | `#080F18` | `--soundskip-ink` | Page background, lettering on light surfaces |
-| Deep | `#1D3043` | `--soundskip-deep` | Player panels, wave backgrounds |
-| Slate | `#344C64` | `--soundskip-slate` | Decorative strokes on Deep |
+| Ink | `#090A0A` | `--soundskip-ink` | Artwork backgrounds, lettering on light surfaces |
+| Deep | `#242627` | `--soundskip-deep` | Backgrounds for decorative waves |
+| Slate | `#414649` | `--soundskip-slate` | Decorative strokes on Deep |
 | Mist | `#8EA9C1` | `--soundskip-mist` | Arrow, links, active controls |
 | Sand | `#D2BB99` | `--soundskip-sand` | Dot, small accents |
-| Paper | `#F0EAE0` | `--soundskip-paper` | Wordmark, headings, body text |
+| Paper | `#F2F1ED` | `--soundskip-paper` | Wordmark, headings, body text |
 
 ### Contrast
 
@@ -48,24 +48,33 @@ These ratios apply to solid colors at full opacity. Use Ink for text on a Mist b
 
 | Foreground | On Ink | On Deep |
 | --- | ---: | ---: |
-| Paper | 16.1:1 | 11.3:1 |
-| Mist | 7.9:1 | 5.5:1 |
-| Sand | 10.4:1 | 7.3:1 |
+| Paper | 17.5:1 | 13.4:1 |
+| Mist | 8.1:1 | 6.2:1 |
+| Sand | 10.7:1 | 8.2:1 |
 
 Underline links within paragraphs. Pair changes in color with a label or a shape so listeners can recognize the current state without relying on color.
 
+## App and website
+
+Use Ink for both the app and the website. Group related controls on charcoal (`#171819`) and show the selected row on Deep. Let podcast covers supply most of the color in the library.
+
+The [interface variables](tokens.css) start with `--soundskip-ui-`. Use `--soundskip-ui-muted` for timestamps and `--soundskip-ui-link` for links.
+
+In the editor, draw the original audio in muted blue (`#8EA2B2`) and the selected range in light sand (`#DFCAA9`). Mark both ends with handles and show editable timestamps. Use the same colors in website examples, with labels and times so readers can follow the comparison without relying on color.
+
 ## Typography
 
-Use **Fraunces Semibold** for titles and **DM Sans Medium** for reading and interaction. Use sentence case for headings and controls. Leave podcast and episode names as the publisher wrote them.
+Use **DM Sans** for artwork, documentation and controls. Use sentence case for headings and controls. Leave podcast and episode names as the publisher wrote them.
 
 | Use | Family and weight | Starting size / line height |
 | --- | --- | --- |
-| Page title | Fraunces 600 | 36 / 40 px |
-| Section or episode title | Fraunces 600 | 24 / 32 px |
+| Page or artwork title | DM Sans 700 | 36 / 40 px |
+| Section title | DM Sans 700 | 24 / 32 px |
+| Episode name | DM Sans 600 | 16 / 22 px |
 | Body and controls | DM Sans 500 | 16 / 28 px |
 | Timestamps and metadata | DM Sans 500 | 14 / 20 px |
 
-[tokens.css](tokens.css) defines font stacks and weights without downloading fonts. Supply the two font families in your project or use the Georgia and system sans-serif fallbacks. Allow text to wrap when users increase the type size.
+[tokens.css](tokens.css) defines font stacks and weights without downloading fonts. Supply DM Sans in your project or use the system sans-serif fallback. Allow text to wrap when users increase the type size.
 
 ## Waves and layout
 

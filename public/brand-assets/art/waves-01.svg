@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Soundskip / 01">
 <title>Soundskip / 01</title>
-<rect x="0" y="0" width="640" height="480" rx="0" fill="#1D3043"/>
-<path d="M-80 27 C146 229 284 -57 453 42 C527 85 555 162 737 94" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-76 68 C132 284 296 3 436 81 C529 133 533 213 738 123" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-70 118 C145 338 288 59 418 121 C513 166 522 268 745 151" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-70 166 C158 407 296 117 396 166 C497 215 513 325 748 183" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-65 220 C162 473 312 173 382 218 C472 275 529 389 748 227" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-65 288 C139 532 291 249 375 275 C483 309 513 446 743 273" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-77 363 C127 586 284 313 366 335 C474 364 521 514 746 327" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-77 445 C128 620 281 384 365 402 C478 426 559 579 744 400" fill="none" stroke="#344C64" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#242627"/>
+<path d="M-80 27 C146 229 284 -57 453 42 C527 85 555 162 737 94" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-76 68 C132 284 296 3 436 81 C529 133 533 213 738 123" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-70 118 C145 338 288 59 418 121 C513 166 522 268 745 151" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-70 166 C158 407 296 117 396 166 C497 215 513 325 748 183" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-65 220 C162 473 312 173 382 218 C472 275 529 389 748 227" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-65 288 C139 532 291 249 375 275 C483 309 513 446 743 273" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-77 363 C127 586 284 313 366 335 C474 364 521 514 746 327" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-77 445 C128 620 281 384 365 402 C478 426 559 579 744 400" fill="none" stroke="#414649" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

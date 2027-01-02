@@ -1,12 +1,24 @@
 :root {
-  --soundskip-ink: #080F18;
-  --soundskip-deep: #1D3043;
-  --soundskip-slate: #344C64;
+  --soundskip-ink: #090A0A;
+  --soundskip-deep: #242627;
+  --soundskip-slate: #414649;
   --soundskip-mist: #8EA9C1;
   --soundskip-sand: #D2BB99;
-  --soundskip-paper: #F0EAE0;
-  --soundskip-heading: "Fraunces", Georgia, serif;
-  --soundskip-heading-weight: 600;
+  --soundskip-paper: #F2F1ED;
+  --soundskip-heading: var(--soundskip-body);
+  --soundskip-heading-weight: 700;
   --soundskip-body: "DM Sans", system-ui, sans-serif;
   --soundskip-body-weight: 500;
+
+  --soundskip-ui-background: var(--soundskip-ink);
+  --soundskip-ui-panel: #171819;
+  --soundskip-ui-selected: var(--soundskip-deep);
+  --soundskip-ui-title: var(--soundskip-paper);
+  --soundskip-ui-text: #D9DBDB;
+  --soundskip-ui-muted: #A0A3A2;
+  --soundskip-ui-link: #ACBFD0;
+  --soundskip-ui-wave: #8EA2B2;
+  --soundskip-ui-cut: #DFCAA9;
+  --soundskip-ui-font: var(--soundskip-body);
+  --soundskip-ui-title-weight: var(--soundskip-heading-weight);
 }
