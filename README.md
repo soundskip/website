@@ -35,7 +35,7 @@ Run `npm run preview` to inspect the build. Serve `dist/` at the root of a stati
 
 ## Update the brand kit
 
-The site ships a snapshot of [soundskip/brand at 73c11c4](https://github.com/soundskip/brand/tree/73c11c48462dc4f60c249cce984ae607f8209647). To update it, replace `public/brand-assets/` with the `art/`, `icons/`, `logos/`, `tokens.css`, `BRAND.md` and `README.md` from one reviewed commit. Update the commit here and in the [brand page links](src/docs/brand.mdx). Keep `public/soundskip.svg` and `public/favicon.svg` in sync for existing links. The build creates the download ZIP locally.
+The site ships a snapshot of [soundskip/brand at f66c16b](https://github.com/soundskip/brand/tree/f66c16b3b4cdaf4815cd708be830a960b45e8aef). To update it, replace `public/brand-assets/` with the `art/`, `icons/`, `logos/`, `tokens.css`, `BRAND.md` and `README.md` from one reviewed commit. Update the commit here and in the [brand page links](src/docs/brand.mdx). Keep `public/soundskip.svg` and `public/favicon.svg` in sync for existing links. The build creates the download ZIP locally.
 
 ## Credits
 
