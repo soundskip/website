@@ -2,7 +2,7 @@
 
 ![Soundskip](art/banner.svg)
 
-Use the full logo on dark backgrounds and the Ink version on light backgrounds. The SVG lettering is outlined, so you don’t need to install fonts.
+Use the full logo on dark backgrounds and the Ink version on light backgrounds. The SVG includes the DM Sans wordmark as outlines, so you don’t need to install a font.
 
 [Usage and spacing](BRAND.md) · [CSS variables](tokens.css) · [Compatibility badge](#compatibility-badge)
 

@@ -1,16 +1,19 @@
 :root {
-  --ink: #080f18;
-  --deep: #1d3043;
-  --slate: #344c64;
-  --mist: #8ea9c1;
+  --ink: #090a0a;
+  --deep: #242627;
+  --panel: #171819;
+  --slate: #666a6b;
+  --mist: #acbfd0;
+  --wave: #8ea2b2;
   --sand: #d2bb99;
-  --paper: #f0eae0;
-  --copy: #b6c1cc;
-  --dim: #9eafbf;
-  --rule: #202c39;
+  --warm: #dfcaa9;
+  --paper: #f2f1ed;
+  --copy: #babbb9;
+  --dim: #a0a3a2;
+  --rule: #2b2d2d;
   --bar: 48px;
   --rail: 304px;
-  --display: "Fraunces", Georgia, serif;
+  --display: var(--sans);
   --sans: "DM Sans", system-ui, sans-serif;
   --paragraph: 20px;
   --section: 40px;
@@ -71,7 +74,7 @@ summary svg,
   height: 16px;
 }
 :focus-visible {
-  outline: 2px solid var(--sand);
+  outline: 2px solid var(--mist);
   outline-offset: 3px;
 }
 main:focus,
@@ -99,7 +102,7 @@ aside {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--rail);
-  background: var(--ink);
+  background: #131414;
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--rule);
@@ -124,7 +127,7 @@ aside {
   height: 38px;
   border-radius: 12px;
   border: 1px solid var(--rule);
-  background: #0b141f;
+  background: var(--panel);
   color: var(--dim);
   font-size: 14px;
   line-height: 20px;
@@ -194,8 +197,10 @@ summary:hover {
 }
 .group [aria-current],
 .toc [aria-current] {
-  color: var(--sand);
-  border-color: var(--sand);
+  color: var(--paper);
+  border-color: transparent;
+  background: var(--deep);
+  border-radius: 8px;
 }
 summary {
   list-style: none;
@@ -213,8 +218,8 @@ details:not([open]) summary svg {
 summary small {
   font-size: 11px;
   line-height: 18px;
-  color: #a9c6db;
-  background: #142638;
+  color: var(--mist);
+  background: var(--deep);
   border-radius: 5px;
   padding: 0 6px;
 }
@@ -252,7 +257,7 @@ summary small {
 }
 .tabs a[aria-current] {
   color: var(--paper);
-  border-color: var(--sand);
+  border-color: var(--paper);
 }
 .shell {
   padding: 40px 40px 0 0;
@@ -287,15 +292,18 @@ main {
 }
 article h1,
 article h2 {
-  font: 600 36px/40px var(--display);
+  font: 700 36px/44px var(--display);
   letter-spacing: -0.038em;
   text-wrap: balance;
 }
 .eyebrow {
   font-size: 14px;
   line-height: 24px;
-  color: var(--sand);
-  margin-bottom: 8px;
+  color: var(--dim);
+  margin-bottom: 28px;
+}
+.breadcrumb {
+  display: none;
 }
 p {
   color: var(--copy);
@@ -314,8 +322,9 @@ em {
 .intro {
   font-size: 18px;
   line-height: 28px;
-  margin-top: 8px;
+  margin-top: 24px;
   letter-spacing: -0.012em;
+  color: #d9dbdb;
 }
 .intro + p,
 .intro + pre {
@@ -332,18 +341,18 @@ article h2 {
 p a {
   color: var(--paper);
   text-decoration: underline;
-  text-decoration-color: var(--sand);
+  text-decoration-color: var(--mist);
   text-underline-offset: 4px;
 }
 p a:hover {
-  color: var(--sand);
+  color: var(--mist);
 }
 code {
   font:
     14px/24px ui-monospace,
     monospace;
   color: var(--paper);
-  background: #111d2b;
+  background: var(--panel);
   padding: 2px 4px;
   border-radius: 4px;
 }
@@ -377,7 +386,7 @@ footer a {
 }
 .forward {
   margin-left: auto;
-  color: var(--sand);
+  color: var(--mist);
 }
 .previous {
   color: var(--mist);
@@ -407,7 +416,7 @@ figure svg {
   font-family: var(--sans);
 }
 .comparison {
-  background: #142334;
+  background: var(--panel);
   border-radius: 16px;
   margin-top: 32px;
 }
@@ -464,7 +473,7 @@ figure svg {
 dialog {
   padding: 0;
   color: var(--paper);
-  background: #0f1e2c;
+  background: var(--panel);
   border: 1px solid var(--slate);
   border-radius: 12px;
   width: min(600px, 92%);
@@ -477,7 +486,7 @@ dialog[open] {
   flex-direction: column;
 }
 dialog::backdrop {
-  background: #020813bb;
+  background: #000000bb;
 }
 .field {
   display: flex;
@@ -565,7 +574,7 @@ input:placeholder-shown + #clear {
 }
 .excerpt mark {
   background: #d2bb9926;
-  color: #f2d4ac;
+  color: var(--warm);
   border-radius: 3px;
 }
 #results p {
@@ -634,7 +643,7 @@ input:placeholder-shown + #clear {
 }
 @media (max-width: 1023px) {
   :root {
-    --bar: 64px;
+    --bar: 77px;
     --rail: 0px;
   }
   header {
@@ -647,11 +656,17 @@ input:placeholder-shown + #clear {
     align-items: center;
     gap: 12px;
     z-index: 3;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline: max(21px, (100vw - 592px)/2);
     border-bottom: 1px solid var(--rule);
   }
   header .logo {
-    width: 140px;
-    margin-left: -3px;
+    width: 151px;
+    margin-left: 0;
   }
   header .search,
   #toggle {
@@ -666,6 +681,7 @@ input:placeholder-shown + #clear {
   }
   header .search {
     margin-left: auto;
+    color: var(--dim);
   }
   header .search svg,
   #toggle svg {
@@ -680,10 +696,10 @@ input:placeholder-shown + #clear {
     display: none;
   }
   .shell {
-    padding-top: 32px;
+    padding-top: 26px;
   }
   main {
-    width: min(100% - 40px, 592px);
+    width: min(100% - 44px, 592px);
   }
   body.open {
     overflow: hidden;
@@ -713,20 +729,51 @@ input:placeholder-shown + #clear {
 }
 @media (max-width: 620px) {
   :root {
-    --section: 32px;
+    --section: 40px;
     --paragraph: 16px;
-    --after-title: 12px;
+    --after-title: 16px;
+  }
+  article {
+    line-height: 23px;
+  }
+  .eyebrow {
+    margin-bottom: 22px;
+  }
+  .eyebrow > [data-pagefind-meta] {
+    display: none;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dim);
+  }
+  .breadcrumb svg {
+    width: 12px;
+    height: 14px;
+    transform: rotate(-90deg);
+  }
+  .breadcrumb span:last-child {
+    color: var(--mist);
+    font-weight: 600;
   }
   article h1 {
-    font-size: 31px;
-    line-height: 36px;
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -.033em;
   }
   article h2 {
     font-size: 23px;
-    line-height: 28px;
+    line-height: 30px;
+    letter-spacing: -.033em;
+  }
+  article p {
+    max-width: calc(100% - 12px);
   }
   .intro {
     font-size: 17px;
+    line-height: 25px;
+    margin-top: 18px;
   }
   .intro + p,
   .intro + pre {

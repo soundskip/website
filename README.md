@@ -35,8 +35,8 @@ Run `npm run preview` to inspect the build. Serve `dist/` at the root of a stati
 
 ## Update the brand kit
 
-The site ships a snapshot of [soundskip/brand at a1c473b](https://github.com/soundskip/brand/tree/a1c473b663b51d1affc0471d2cd97c05169426ce). To update it, replace `public/brand-assets/` with the `art/`, `icons/`, `logos/`, `tokens.css`, `BRAND.md` and `README.md` from one reviewed commit. Update the commit here and in the [brand page links](src/docs/brand.mdx). Keep `public/soundskip.svg` and `public/favicon.svg` in sync for existing links. The build creates the download ZIP locally.
+The site ships a snapshot of [soundskip/brand at f66c16b](https://github.com/soundskip/brand/tree/f66c16b3b4cdaf4815cd708be830a960b45e8aef). To update it, replace `public/brand-assets/` with the `art/`, `icons/`, `logos/`, `tokens.css`, `BRAND.md` and `README.md` from one reviewed commit. Update the commit here and in the [brand page links](src/docs/brand.mdx). Keep `public/soundskip.svg` and `public/favicon.svg` in sync for existing links. The build creates the download ZIP locally.
 
 ## Credits
 
-The protocol pages summarize the [Soundskip contributors’ specifications](https://github.com/soundskip/protocol) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The specifications define the matching rules. The site bundles [DM Sans](public/fonts/DM-Sans-OFL.txt) and [Fraunces](public/fonts/Fraunces-OFL.txt) under the SIL Open Font License.
+The protocol pages summarize the [Soundskip contributors’ specifications](https://github.com/soundskip/protocol) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The specifications define the matching rules. The site bundles [DM Sans](public/fonts/DM-Sans-OFL.txt) under the SIL Open Font License.
