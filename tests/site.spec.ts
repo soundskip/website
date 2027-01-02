@@ -272,6 +272,47 @@ test("mobile navigation and ad length comparison", async ({ page }) => {
   );
 });
 
+test("Shelf guide preserves readable layouts and shared audio time scales", async ({ page }) => {
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 824 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("h1")).toHaveCSS("font-family", /DM Sans/);
+    await expect(page.locator("h1")).toHaveCSS("font-weight", "700");
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(9, 10, 10)");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const waves = page.locator(".episode svg");
+    await expect(waves).toHaveCount(2);
+    await expect(waves.first()).toHaveAccessibleName(/60-second ad break ending at 11:00/);
+    await expect(waves.last()).toHaveAccessibleName(/30-second ad break ending at 10:30/);
+    const shapes = await waves.evaluateAll((nodes) => nodes.map((node) => {
+      const rect = node.querySelector("rect")!;
+      const start = Number(rect.getAttribute("x"));
+      const duration = Number(rect.getAttribute("width"));
+      const voice = Array.from(node.querySelectorAll<SVGPathElement>('g:first-of-type path'));
+      return {
+        start,
+        duration,
+        before: voice.filter(path => path.getBBox().x < start).map(path => path.getBBox().height),
+        after: voice.filter(path => path.getBBox().x >= start + duration).map(path => path.getBBox().height),
+      };
+    }));
+    expect(shapes[0].start).toBe(shapes[1].start);
+    expect(shapes[0].duration).toBeCloseTo(shapes[1].duration * 2);
+    expect(shapes[0].before).toEqual(shapes[1].before);
+    expect(shapes[0].after).toEqual(shapes[1].after.slice(0, shapes[0].after.length));
+    if (width === 390 && process.env.SOUNDSKIP_SCREENSHOT_PATH) {
+      await page.screenshot({ path: process.env.SOUNDSKIP_SCREENSHOT_PATH });
+    }
+    if (width === 320 || width === 1440) {
+      for (const { id } of pages) {
+        await page.goto(url(id));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(width);
+      }
+    }
+  }
+});
+
 test("guide navigation and diagrams work without JavaScript", async ({
   browser,
   baseURL,

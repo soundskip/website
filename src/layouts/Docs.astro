@@ -3,8 +3,9 @@ import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import Search from '../components/Search.astro';
 import { groups, pages, searchLabel, url, versionOf, versions } from '../navigation';
-import '@fontsource/fraunces/latin-600.css';
 import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-600.css';
+import '@fontsource/dm-sans/latin-700.css';
 import '../styles/site.css';
 
 interface Props {
@@ -87,8 +88,9 @@ const repos = [
     <div class="shell">
       <main id="content" tabindex="-1">
         <article data-pagefind-body data-pagefind-weight={version?.searchWeight}>
-          <div class="eyebrow" data-pagefind-meta="category">
-            {current.name}{version && ` ${version.id} · ${version.status}`}
+          <div class="eyebrow">
+            <span data-pagefind-meta="category">{current.name}{version && ` ${version.id} · ${version.status}`}</span>
+            <span class="breadcrumb" data-pagefind-ignore><span>{current.tab}</span><Icon name="down" /><span>{sequence[index].label}</span></span>
           </div>
           <h1
             data-label={searchLabel(sequence[index])}
